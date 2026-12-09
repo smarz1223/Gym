@@ -183,16 +183,16 @@ function applyOp(op){
   else if (op.action === 'delete') delete S.entries[op.id];
 }
 async function pull(){
-  if (!scriptUrl()) { setSync(); return; }
+  if (!scriptUrl()) { setSync(); return false; }
   setSync('syncing');
   try {
     await flush();
-    if (S.pending.length) return;
+    if (S.pending.length) return false;
     const r = await fetch(scriptUrl()+'?action=list'); const j = await r.json();
     if (!j.ok) throw new Error(j.error);
     const m = {}; j.entries.forEach(e => m[e.id] = e);
-    S.entries = m; S.pending.forEach(applyOp); persist(); setSync('ok'); render();
-  } catch(e){ setSync('offline'); }
+    S.entries = m; S.pending.forEach(applyOp); persist(); setSync('ok'); render(); return true;
+  } catch(e){ setSync('offline'); return false; }
 }
 function upsert(e){ e.ts = Date.now(); S.entries[e.id] = e; S.pending.push({action:'upsert',entry:e}); persist(); flush(); }
 function remove(id){ if (!S.entries[id]) return; delete S.entries[id]; S.pending.push({action:'delete',id}); persist(); flush(); }
@@ -412,8 +412,17 @@ document.addEventListener('click', ev => {
     case 'calday': date = el.dataset.d; location.hash = '#/'; break;
     case 'range': rangeDays = Number(el.dataset.v); render(); break;
     case 'unit': S.unit = el.dataset.v; persist(); render(); break;
-    case 'saveurl': S.url = ($('#url').value||'').trim(); persist(); toast('Saved'); pull(); break;
-    case 'syncnow': pull(); break;
+    case 'saveurl': (async () => {
+      S.url = ($('#url').value||'').trim();
+      if (!S.url) { persist(); toast('Paste the /exec URL first'); return; }
+      const queued = new Set(S.pending.filter(o=>o.action==='upsert').map(o=>o.entry.id));
+      all().forEach(e => { if (!queued.has(e.id)) S.pending.push({action:'upsert',entry:e}); });
+      persist(); toast('Connecting…');
+      const ok = await pull();
+      toast(ok ? 'Connected. '+all().length+' entries synced' : 'Could not reach the sheet. Check the URL and access');
+      render();
+    })(); break;
+    case 'syncnow': pull().then(ok => toast(ok?'Synced':'Could not reach the sheet')); break;
     case 'export': { const b = new Blob([JSON.stringify({entries:all()},null,2)],{type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'gym-log-'+today()+'.json'; a.click(); break; }
   }
 });
