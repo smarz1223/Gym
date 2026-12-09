@@ -1,0 +1,239 @@
+{
+  "groups": [
+    {
+      "muscle": "Triceps",
+      "exercises": [
+        {
+          "name": "Overhead tricep extension",
+          "link": "https://www.simplyfitness.com/pages/dumbbell-overhead-triceps-extension"
+        },
+        {
+          "name": "Rope Tricep Pushdowns",
+          "link": "https://www.simplyfitness.com/pages/cable-rope-puschdown"
+        },
+        {
+          "name": "EZ Bar Close Grip Bench",
+          "link": null
+        },
+        {
+          "name": "Tricep Pushdown Machine",
+          "link": null
+        },
+        {
+          "name": "Skull Crushers",
+          "link": "https://www.simplyfitness.com/pages/lying-dumbbell-triceps-extension"
+        },
+        {
+          "name": "Tricep Pressdown",
+          "link": "https://www.simplyfitness.com/pages/triceps-pressdown"
+        },
+        {
+          "name": "Dips",
+          "link": null
+        },
+        {
+          "name": "Tricep Preacher Machine",
+          "link": null
+        }
+      ]
+    },
+    {
+      "muscle": "Chest",
+      "exercises": [
+        {
+          "name": "Dumbbell Bench Press",
+          "link": "https://www.simplyfitness.com/pages/dumbbell-bench-press"
+        },
+        {
+          "name": "Machine Chest Press",
+          "link": "https://www.simplyfitness.com/pages/chest-press-machine"
+        },
+        {
+          "name": "Dumbbell Fly",
+          "link": "https://www.simplyfitness.com/pages/dumbbell-fly"
+        },
+        {
+          "name": "Incline Dumbbell Bench",
+          "link": "https://www.simplyfitness.com/pages/incline-dumbbell-bench-press"
+        },
+        {
+          "name": "Peck Deck Machine",
+          "link": "https://www.simplyfitness.com/pages/peck-deck"
+        },
+        {
+          "name": "Pushups",
+          "link": null
+        },
+        {
+          "name": "Bench Press",
+          "link": null
+        }
+      ]
+    },
+    {
+      "muscle": "Shoulders",
+      "exercises": [
+        {
+          "name": "Dumbbell Shoulder Press",
+          "link": "https://www.simplyfitness.com/pages/dumbbell-shoulder-press"
+        },
+        {
+          "name": "Dumbbell Lateral Raises",
+          "link": "https://www.simplyfitness.com/pages/dumbbell-lateral-raise"
+        },
+        {
+          "name": "Single Arm Cable Front Raise",
+          "link": "https://www.simplyfitness.com/pages/single-arm-cable-front-raise"
+        },
+        {
+          "name": "Shrugs",
+          "link": "https://www.simplyfitness.com/pages/dumbbell-shrugs"
+        },
+        {
+          "name": "Dumbbell Front Raise",
+          "link": "https://www.simplyfitness.com/pages/dumbbell-front-raise"
+        }
+      ]
+    },
+    {
+      "muscle": "Bicep",
+      "exercises": [
+        {
+          "name": "Dumbbell Bicep Curls",
+          "link": "https://liftmanual.com/dumbbell-biceps-curl/"
+        },
+        {
+          "name": "Cable Curls",
+          "link": "https://www.simplyfitness.com/pages/rope-cable-curl"
+        },
+        {
+          "name": "Dumbbell Hammer Curls",
+          "link": "https://www.simplyfitness.com/pages/hammer-curl"
+        },
+        {
+          "name": "Preacher Curls",
+          "link": "https://www.simplyfitness.com/pages/ez-barbell-preacher-curl"
+        },
+        {
+          "name": "Single-Arm Cable Curl",
+          "link": "https://www.simplyfitness.com/pages/single-arm-low-pulley-cable-curl"
+        },
+        {
+          "name": "Straight Bar Cable Curl",
+          "link": "https://www.simplyfitness.com/pages/straight-bar-low-pulley-cable-curl"
+        }
+      ]
+    },
+    {
+      "muscle": "Back",
+      "exercises": [
+        {
+          "name": "Lat Pulldown (machine)",
+          "link": "https://www.simplyfitness.com/pages/straight-arm-lat-pulldown"
+        },
+        {
+          "name": "Wide Grip Pulldown",
+          "link": "https://www.simplyfitness.com/pages/wide-grip-pulldown"
+        },
+        {
+          "name": "Close Grip Pulldown",
+          "link": "https://www.simplyfitness.com/pages/close-grip-pulldown"
+        },
+        {
+          "name": "Reverse Fly",
+          "link": "https://fitbod.me/exercises/dumbbell-bent-over-reverse-fly"
+        },
+        {
+          "name": "Seated Cable Row (machine)",
+          "link": "https://www.simplyfitness.com/pages/seated-cable-row"
+        },
+        {
+          "name": "Back Extensions",
+          "link": "https://liftmanual.com/rounded-back-extension/"
+        },
+        {
+          "name": "Single-arm Dumbbell Row",
+          "link": "https://www.simplyfitness.com/pages/dumbbell-bent-over-row-single-arm"
+        },
+        {
+          "name": "Face Pulls",
+          "link": "https://fitbod.me/exercises/cable-face-pull"
+        }
+      ]
+    },
+    {
+      "muscle": "Abs",
+      "exercises": [
+        {
+          "name": "Captain's Chair Knee Raises",
+          "link": "https://liftmanual.com/captains-chair-leg-raise/"
+        },
+        {
+          "name": "Plank",
+          "link": "https://www.simplyfitness.com/pages/plank"
+        },
+        {
+          "name": "Bicycle Kicks",
+          "link": null
+        },
+        {
+          "name": "Dead Bugs",
+          "link": "https://fitbod.me/exercises/dead-bug"
+        },
+        {
+          "name": "Ab Crunches",
+          "link": null
+        },
+        {
+          "name": "Bird Dogs",
+          "link": "https://fitbod.me/exercises/bird-dog"
+        },
+        {
+          "name": "Side Bends",
+          "link": null
+        },
+        {
+          "name": "Plank Get Ups",
+          "link": "https://www.simplyfitness.com/pages/plank-get-ups"
+        }
+      ]
+    },
+    {
+      "muscle": "Legs",
+      "exercises": [
+        {
+          "name": "Goblet Squat (dumbbell)",
+          "link": "https://www.simplyfitness.com/pages/dumbbell-goblet-squat"
+        },
+        {
+          "name": "Leg Extensions",
+          "link": "https://www.simplyfitness.com/pages/leg-extension"
+        },
+        {
+          "name": "Leg Press",
+          "link": "https://www.simplyfitness.com/pages/leg-press"
+        },
+        {
+          "name": "Standing Calf Raise",
+          "link": "https://www.simplyfitness.com/pages/standing-calf-raise"
+        },
+        {
+          "name": "Dumbbell Deadlift",
+          "link": "https://www.simplyfitness.com/pages/dumbbell-deadlift"
+        },
+        {
+          "name": "Romanian Deadlift",
+          "link": "https://fitbod.me/exercises/dumbbell-romanian-deadlift"
+        },
+        {
+          "name": "Lying Hamstring Curl",
+          "link": "https://www.simplyfitness.com/pages/lying-leg-curl"
+        },
+        {
+          "name": "Seated Leg Curl",
+          "link": "https://www.simplyfitness.com/pages/seated-leg-curl"
+        }
+      ]
+    }
+  ]
+}
