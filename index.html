@@ -171,15 +171,18 @@ async function api(body){
   try { j = JSON.parse(txt); } catch(e){ throw new Error('Script returned a web page instead of data (HTTP '+r.status+'). Check deployment access is Anyone.'); }
   if (!j.ok) throw new Error('Script error: '+(j.error||'unknown')); return j;
 }
-let flushing = false;
-async function flush(){
-  if (!scriptUrl() || flushing) { setSync(syncState); return; }
-  flushing = true; setSync('syncing');
-  try {
-    while (S.pending.length){ await api(S.pending[0]); S.pending.shift(); persist(); }
-    lastErr = ''; setSync('ok');
-  } catch(e){ lastErr = 'Upload failed: '+(e && e.message || e); setSync('offline'); }
-  flushing = false;
+let flushP = null;
+function flush(){
+  if (!scriptUrl()) { setSync(syncState); return Promise.resolve(); }
+  if (flushP) return flushP;               // a flush is already running: wait for it
+  setSync('syncing');
+  flushP = (async () => {
+    try {
+      while (S.pending.length){ await api(S.pending[0]); S.pending.shift(); persist(); }
+      lastErr = ''; setSync('ok');
+    } catch(e){ lastErr = 'Upload failed: '+(e && e.message || e); setSync('offline'); }
+  })().finally(() => { flushP = null; });
+  return flushP;
 }
 function applyOp(op){
   if (op.action === 'upsert') S.entries[op.entry.id] = op.entry;
