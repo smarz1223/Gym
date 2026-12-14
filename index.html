@@ -148,6 +148,7 @@ let sortMode = 'recent';       // 'recent' = least recently done first, 'sheet' 
 let rangeDays = 30;
 let calMonth = date.slice(0,7);
 let histLimit = 30;
+let lastErr = '';
 let syncState = 'idle';        // idle | syncing | ok | offline
 
 function persist(){ try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e){} }
@@ -166,7 +167,9 @@ function setSync(s){
 }
 async function api(body){
   const r = await fetch(scriptUrl(), { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body) });
-  const j = await r.json(); if (!j.ok) throw new Error(j.error||'failed'); return j;
+  const txt = await r.text(); let j;
+  try { j = JSON.parse(txt); } catch(e){ throw new Error('Script returned a web page instead of data (HTTP '+r.status+'). Check deployment access is Anyone.'); }
+  if (!j.ok) throw new Error('Script error: '+(j.error||'unknown')); return j;
 }
 let flushing = false;
 async function flush(){
@@ -174,8 +177,8 @@ async function flush(){
   flushing = true; setSync('syncing');
   try {
     while (S.pending.length){ await api(S.pending[0]); S.pending.shift(); persist(); }
-    setSync('ok');
-  } catch(e){ setSync('offline'); }
+    lastErr = ''; setSync('ok');
+  } catch(e){ lastErr = 'Upload failed: '+(e && e.message || e); setSync('offline'); }
   flushing = false;
 }
 function applyOp(op){
@@ -188,11 +191,12 @@ async function pull(){
   try {
     await flush();
     if (S.pending.length) return false;
-    const r = await fetch(scriptUrl()+'?action=list'); const j = await r.json();
-    if (!j.ok) throw new Error(j.error);
+    const r = await fetch(scriptUrl()+'?action=list'); const txt = await r.text(); let j;
+    try { j = JSON.parse(txt); } catch(e){ throw new Error('Script returned a web page instead of data (HTTP '+r.status+')'); }
+    if (!j.ok) throw new Error('Script error: '+(j.error||'unknown'));
     const m = {}; j.entries.forEach(e => m[e.id] = e);
-    S.entries = m; S.pending.forEach(applyOp); persist(); setSync('ok'); render(); return true;
-  } catch(e){ setSync('offline'); return false; }
+    S.entries = m; S.pending.forEach(applyOp); persist(); lastErr = ''; setSync('ok'); render(); return true;
+  } catch(e){ lastErr = 'Download failed: '+(e && e.message || e); setSync('offline'); return false; }
 }
 function upsert(e){ e.ts = Date.now(); S.entries[e.id] = e; S.pending.push({action:'upsert',entry:e}); persist(); flush(); }
 function remove(id){ if (!S.entries[id]) return; delete S.entries[id]; S.pending.push({action:'delete',id}); persist(); flush(); }
@@ -338,6 +342,7 @@ function viewSettings(){
   <div class="seg"><button data-act="unit" data-v="lb" class="${S.unit==='lb'?'on':''}">lb</button><button data-act="unit" data-v="kg" class="${S.unit==='kg'?'on':''}">kg</button></div>
   <h2>Backup</h2>
   <div class="actions"><button class="btn ghost" data-act="export">Download JSON</button></div>
+  ${lastErr ? `<div class="note" style="color:var(--warn)">Last sync error: ${esc(lastErr)}</div>` : ''}
   <div class="note">${all().length} entries on this device · ${S.pending.length} waiting to sync · ${EX.groups.reduce((a,g)=>a+g.exercises.length,0)} exercises loaded</div>`;
 }
 
@@ -419,10 +424,10 @@ document.addEventListener('click', ev => {
       all().forEach(e => { if (!queued.has(e.id)) S.pending.push({action:'upsert',entry:e}); });
       persist(); toast('Connecting…');
       const ok = await pull();
-      toast(ok ? 'Connected. '+all().length+' entries synced' : 'Could not reach the sheet. Check the URL and access');
+      toast(ok ? 'Connected. '+all().length+' entries synced' : (lastErr || 'Could not reach the sheet'));
       render();
     })(); break;
-    case 'syncnow': pull().then(ok => toast(ok?'Synced':'Could not reach the sheet')); break;
+    case 'syncnow': pull().then(ok => toast(ok?'Synced':(lastErr||'Could not reach the sheet'))); break;
     case 'export': { const b = new Blob([JSON.stringify({entries:all()},null,2)],{type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'gym-log-'+today()+'.json'; a.click(); break; }
   }
 });
